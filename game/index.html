@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Take — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sky-orbs" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><i></i><i></i></div>
+    <div>
+      <h1>Double Take</h1>
+      <p>Spot the difference</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="soundBtn" class="pill-btn" type="button" aria-label="Toggle sound">🔊 Sound on</button>
+    <button id="menuBtn" class="pill-btn hidden" type="button">☰ Levels</button>
+  </div>
+</header>
+
+<main>
+  <!-- Level select -->
+  <section id="menuScreen" class="screen">
+    <div class="hero">
+      <h2>Two pictures. Seven sneaky changes.</h2>
+      <p>Study each pair side by side and click every difference you find — on either picture.
+         Fewer mistakes and a faster clock earn more stars. Three hints per picture, use them wisely!</p>
+    </div>
+    <div id="levelCards" class="level-cards"></div>
+    <p class="howto">🖱️ Click a difference &nbsp;·&nbsp; 💡 Hint pulses one you missed &nbsp;·&nbsp; ⭐⭐⭐ for a flawless, speedy sweep</p>
+  </section>
+
+  <!-- Play -->
+  <section id="playScreen" class="screen hidden">
+    <div class="hud">
+      <div class="hud-title">
+        <h2 id="levelName">Harbor Lighthouse</h2>
+        <span id="levelBadge" class="badge easy">Easy</span>
+      </div>
+      <div class="hud-stats">
+        <div class="stat"><label>Found</label><strong id="foundCount">0 / 7</strong>
+          <div class="dots" id="foundDots"></div>
+        </div>
+        <div class="stat"><label>Time</label><strong id="timer">0:00</strong></div>
+        <div class="stat"><label>Mistakes</label><strong id="mistakeCount">0</strong></div>
+        <div class="stat"><label>Score</label><strong id="scoreNow">0</strong></div>
+      </div>
+      <div class="hud-actions">
+        <button id="hintBtn" class="action-btn hint" type="button">💡 Hint <span id="hintsLeft">×3</span></button>
+        <button id="restartBtn" class="action-btn" type="button">↻ Restart</button>
+      </div>
+    </div>
+    <div class="progress-track"><div id="progressBar"></div></div>
+
+    <div class="panels">
+      <figure class="panel-card">
+        <figcaption><span class="panel-tag">Original</span><span class="panel-sub">the picture as it was</span></figcaption>
+        <div class="panel" id="panelLeft"></div>
+      </figure>
+      <div class="versus" aria-hidden="true">vs</div>
+      <figure class="panel-card">
+        <figcaption><span class="panel-tag alt">Altered</span><span class="panel-sub">seven things changed…</span></figcaption>
+        <div class="panel" id="panelRight"></div>
+      </figure>
+    </div>
+    <p class="play-tip" id="playTip">Click any spot that differs between the two pictures.</p>
+  </section>
+</main>
+
+<!-- Win overlay -->
+<div id="winOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <canvas id="confettiCanvas"></canvas>
+  <div class="win-card">
+    <div class="win-stars" id="winStars">★★★</div>
+    <h2 id="winTitle">Picture perfect!</h2>
+    <p id="winSummary"></p>
+    <div class="win-grid">
+      <div><label>Score</label><strong id="winScore">0</strong></div>
+      <div><label>Time</label><strong id="winTime">0:00</strong></div>
+      <div><label>Mistakes</label><strong id="winMistakes">0</strong></div>
+      <div><label>Hints used</label><strong id="winHints">0</strong></div>
+    </div>
+    <h3>The seven differences were…</h3>
+    <ol id="winList"></ol>
+    <div class="win-actions">
+      <button id="winLevelsBtn" class="action-btn" type="button">☰ Levels</button>
+      <button id="winReplayBtn" class="action-btn" type="button">↻ Replay</button>
+      <button id="winNextBtn" class="action-btn primary" type="button">Next picture →</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script src="scenes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
